@@ -5,18 +5,39 @@ public class Node {
 	private Node pai;
 	private Node left_child;
 	private Node right_child;
+	private int height;
+	private int bf;
 	
 	public Node(Object o, Node pai) {
 		this.element = o;
 		this.pai = pai;
 		setLeft_child(null);
 		setRight_child(null);
+		this.height = 1;
+		this.bf = 0;
 	}
 	
 	public void removeRightChild() {
 		right_child = null;
 	}
+
+	public int getHeight(){
+		return this.height;
+	}
+
+	public void setHeight(int height){
+		this.height = height;
+	}
 	
+	public int getBf(){
+		return this.bf;
+	}
+
+	public void setBf(int bf){
+		this.bf = bf;
+	}
+	
+
 	public int childCount() {
 		int count = 0;
 		if (this.getRight_child() != null)
@@ -70,5 +91,11 @@ public class Node {
 		this.right_child = right_child;
 	}
 	
-	
+	@Override
+	public String toString(){
+		String valorPai = (pai != null) ? String.valueOf(pai.getElement()) : "null";
+		String valorLeft = (left_child != null) ? String.valueOf(left_child.getElement()) : "null";
+		String valorRight = (right_child != null) ? String.valueOf(right_child.getElement()) : "null";
+		return "Nó com valor: "+ element+ " filho esquerdo: " + valorLeft + " filho direito: " + valorRight + " pai: " + valorPai + " BF: " +  bf;
+	}
 }
