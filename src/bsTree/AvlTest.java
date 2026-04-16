@@ -5,10 +5,10 @@ public class AvlTest {
 	public static void main(String args[]) {	
 		Random r = new Random();
 		
-		RealAVL avl = new RealAVL(10);
-//		 for (int i = 0; i < 10; i++) {
-//		 	avl.insert(r.nextInt(500));
-//		 }
+		AVL avl = new AVL(1);
+		//  for (int i = 2; i < 8; i++) {
+		//  	avl.insert(i);
+		//  }
 		avl.insert(8);
 		avl.insert(9);
 		avl.insert(15);
@@ -22,9 +22,9 @@ public class AvlTest {
 //		avl.insert(24);
 		avl.mostrar();
 		System.out.println("-----");
+		avl.remocao(18);
 		avl.remocao(17);
 		avl.mostrar();
-		avl.actualParenthic(avl.root());
 //		avl.insert(456);
 //		avl.insert(391);
 //		 System.out.println(avl.root());

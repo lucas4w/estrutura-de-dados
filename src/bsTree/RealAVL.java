@@ -1,7 +1,8 @@
 package bsTree;
 
-public class RealAVL extends BStree{
-	public RealAVL(Object root) {
+public class AVL extends BStree{
+	Comparador c = new Comparador();
+	public AVL(Object root) {
 		super(root);
 	}
 	
@@ -24,50 +25,34 @@ public class RealAVL extends BStree{
 		
 		if (removido == null) return; // elemento não encontrado
 		
-		System.out.println("nó que chamou: "+ removido);
-		atualizaBF(removido,-1);
-		
-		
+		atualizaBF(removido,-1);		
 	}
 	
 	public void atualizaBF(Node node, int operacao){ // 1 == inserçao, -1 == remoção
 		Node pai = node.getPai();
-		System.out.println("iniciando atualização a partir de " + pai);
-		
+
 		while (pai != null) {
-			if (pai.getLeft_child() == node) {
+			if (c.comparar(pai.getElement(),node.getElement()) == -1) {
 				pai.setBf(pai.getBf() + 1 * operacao);
-				System.out.println("somando " + pai + " + " + 1 * operacao);
 			}
-			else if (pai.getRight_child() == node) {
+			else {
 				pai.setBf(pai.getBf() - 1 * operacao);
-				System.out.println("diminuindo " + pai.getBf() + " - " + 1 * operacao);
 			}
 			
 			if (pai.getBf() == 2) {
-				System.out.println(pai.getElement() + " está desbalanceado para a esquerda");
 				if (pai.getLeft_child().getBf() == -1) {
-					//rotaçao pra esquerda no filho
-					System.out.println("performando rotação a esquerda no filho " + pai.getLeft_child());
 					rotateLeft(pai.getLeft_child());
 				}
-				//rotaçao pra direita no nó
 				rotateRight(pai);
 				break;
 			}
 			else if (pai.getBf() == -2) {
-				System.out.println(pai.getElement() + " está desbalanceado para a direita");
 				if (pai.getRight_child().getBf() == 1) {
-					// rotaçao pra direita no filho
-					System.out.println("performando rotação a direita no filho " + pai.getRight_child());
 					rotateRight(pai.getRight_child());
-					
 				}
-				//rotaçao pra esquerda no nó
 				rotateLeft(pai);
 				break;
 			}
-			System.out.println(pai.getElement() + " está balanceado");
 			if (operacao == 1) {
 				if (pai.getBf() == 0)
 					break;
