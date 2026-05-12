@@ -53,7 +53,6 @@ public class BStree {
 	
 	private Node removePaiDeDois(Node v) {
 		Node sucessor = encontraMenor(v.getRight_child());
-		System.out.println("v: "+ v);
 		v.setElement(sucessor.getElement());
 		if (sucessor.childCount() == 1) {
 			removePaiDeUm(sucessor);

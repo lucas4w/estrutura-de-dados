@@ -5,30 +5,36 @@ public class AvlTest {
 	public static void main(String args[]) {	
 		Random r = new Random();
 		
-		RealAVL avl = new RealAVL(10);
-//		 for (int i = 0; i < 10; i++) {
-//		 	avl.insert(r.nextInt(500));
-//		 }
-		avl.insert(8);
-		avl.insert(9);
-		avl.insert(15);
-		avl.insert(18);
-		avl.insert(21);
-		avl.insert(3);
-		avl.insert(2);
-		avl.insert(16);
-		avl.insert(17);
-		avl.insert(22);
-//		avl.insert(24);
-		avl.mostrar();
-		System.out.println("-----");
-		avl.remocao(17);
-		avl.mostrar();
-		avl.actualParenthic(avl.root());
-//		avl.insert(456);
-//		avl.insert(391);
-//		 System.out.println(avl.root());
-//		avl.actualParenthic(avl.root());
-//		avl.mostrar();
+		AVL avl = new AVL(250);
+		int[] elements = new int[30];
+		int[] test = {110, 102, 258, 275, 159, 361, 322, 132, 289, 222, 0};
+        
+		// for (int element : test){
+		// 	avl.insert(element);
+		// }
+        for (int i = 0; i < 10; i++){
+            elements[i] = r.nextInt(500);
+        }
+        for (int element : elements){
+            avl.insert(element);
+        }
+            avl.mostrar();
+		
+        for (int i = 0; i < 5; i++){
+            int removed =  elements[r.nextInt(0,8)];
+            System.out.println("=========================== REMOVI O " + removed); 
+            avl.remocao(removed);
+            avl.mostrar();
+        }
+		// avl.mostrar();
+		// avl.remocao(258);
+        //     System.out.println("=========================== REMOVI O loalalao "); 
+
+		// avl.mostrar();
+
 	}
 }
+//                                    250[1]                                   
+//                110[0]                                   322[1]               
+//      102[1]               159[0]               275[-1]               361[0]     
+//  0[0]               132[0]     222[0]               289[0]   

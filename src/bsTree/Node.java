@@ -7,7 +7,8 @@ public class Node {
 	private Node right_child;
 	private int height;
 	private int bf;
-	
+	private boolean cor;
+
 	public Node(Object o, Node pai) {
 		this.element = o;
 		this.pai = pai;
@@ -15,8 +16,61 @@ public class Node {
 		setRight_child(null);
 		this.height = 1;
 		this.bf = 0;
+		this.cor = false;
 	}
 	
+	public boolean getCor() {
+		return cor;
+	}
+
+	public void setColor(boolean cor){
+		this.cor = cor;
+	}
+
+	public void setRed() {
+		cor = true;
+	}
+
+	public void setBlack(){
+		cor = false;
+	}
+
+	public Node getIrmao(){
+		System.out.println(pai);
+		System.out.println(this);
+		if (pai == null) return null;
+		if (this == pai.getLeft_child()) {
+			return pai.getRight_child();
+		} 
+		else {
+			return pai.getLeft_child();
+    }
+	}
+
+	public String getStringColor(){
+		if (isBlack())
+			return "N";
+		return "R";
+	}
+
+	public boolean isLeftChild(){
+		if (pai == null) return false;
+		return pai.getLeft_child() == this;
+	}
+
+	public boolean isRightChild(){
+		if (pai == null) return false;
+		return pai.getRight_child() == this;
+	}
+
+	public boolean isRed() {
+		return cor == true;
+	}
+
+	public boolean isBlack(){
+		return cor == false || this == null;
+	}
+
 	public void removeRightChild() {
 		right_child = null;
 	}
@@ -96,6 +150,6 @@ public class Node {
 		String valorPai = (pai != null) ? String.valueOf(pai.getElement()) : "null";
 		String valorLeft = (left_child != null) ? String.valueOf(left_child.getElement()) : "null";
 		String valorRight = (right_child != null) ? String.valueOf(right_child.getElement()) : "null";
-		return "Nó com valor: "+ element+ " filho esquerdo: " + valorLeft + " filho direito: " + valorRight + " pai: " + valorPai + " BF: " +  bf;
+		return "Nó com valor: "+ element+ " filho esquerdo: " + valorLeft + " filho direito: " + valorRight + " pai: " + valorPai + " cor: " +  getStringColor();
 	}
 }

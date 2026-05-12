@@ -1,7 +1,8 @@
 package bsTree;
 
-public class RealAVL extends BStree{
-	public RealAVL(Object root) {
+public class AVL extends BStree{
+	Comparador c = new Comparador();
+	public AVL(Object root) {
 		super(root);
 	}
 	
@@ -24,80 +25,61 @@ public class RealAVL extends BStree{
 		
 		if (removido == null) return; // elemento não encontrado
 		
-		System.out.println("nó que chamou: "+ removido);
-		atualizaBF(removido,-1);
-		
-		
+		atualizaBF(removido,-1);		
 	}
 	
 	public void atualizaBF(Node node, int operacao){ // 1 == inserçao, -1 == remoção
 		Node pai = node.getPai();
-		System.out.println("iniciando atualização a partir de " + pai);
-		
+
 		while (pai != null) {
-			if (pai.getLeft_child() == node) {
+			if (c.comparar(pai.getElement(),node.getElement()) == -1) {
 				pai.setBf(pai.getBf() + 1 * operacao);
-				System.out.println("somando " + pai + " + " + 1 * operacao);
 			}
-			else if (pai.getRight_child() == node) {
+			else {
 				pai.setBf(pai.getBf() - 1 * operacao);
-				System.out.println("diminuindo " + pai.getBf() + " - " + 1 * operacao);
 			}
 			
 			if (pai.getBf() == 2) {
-				System.out.println(pai.getElement() + " está desbalanceado para a esquerda");
 				if (pai.getLeft_child().getBf() == -1) {
-					//rotaçao pra esquerda no filho
-					System.out.println("performando rotação a esquerda no filho " + pai.getLeft_child());
 					rotateLeft(pai.getLeft_child());
 				}
-				//rotaçao pra direita no nó
 				rotateRight(pai);
-				break;
+				if (operacao == 1) break;
+
 			}
 			else if (pai.getBf() == -2) {
-				System.out.println(pai.getElement() + " está desbalanceado para a direita");
 				if (pai.getRight_child().getBf() == 1) {
-					// rotaçao pra direita no filho
-					System.out.println("performando rotação a direita no filho " + pai.getRight_child());
 					rotateRight(pai.getRight_child());
-					
 				}
-				//rotaçao pra esquerda no nó
 				rotateLeft(pai);
-				break;
+				if (operacao == 1) break;
 			}
-			System.out.println(pai.getElement() + " está balanceado");
-			if (operacao == 1) {
-				if (pai.getBf() == 0)
-					break;
-			}
-			else if (operacao == -1) {
-				if (pai.getBf() != 0) 
-					break;
-			}
+
+			if (operacao == 1 && pai.getBf() == 0) break;
+        	if (operacao == -1 && pai.getBf() != 0) break;
+
 			node = pai;
 			pai = node.getPai();
 		}
 	}
 	
 	public void rotateRight(Node node){
-        Node sucessor = node.getLeft_child(); // pega o sucessor  
-        Node pai = node.getPai(); // pega o pai de node (pode ser null se for a raiz) 
-        Node novoFilho = sucessor.getRight_child(); // pega o filho direito do sucessor (pode ser null)
+        Node sucessor = node.getLeft_child(); 
+        Node pai = node.getPai();  
+        Node novoFilho = sucessor.getRight_child(); 
         
-		node.setLeft_child(novoFilho); // dá ao no esquerdo seu novo filho (antigo filho direito do sucessor) 
+		node.setLeft_child(novoFilho); 
 		if (novoFilho != null)
 			novoFilho.setPai(node);
 
-		node.setPai(sucessor); // muda o pai de node
-		sucessor.setRight_child(node); // atribui o node ao filho direito do sucessor (pq node > sucessor) 
-        sucessor.setPai(pai); // troca o pai do sucessor para o antigo pai de node
+		node.setPai(sucessor);
+		sucessor.setRight_child(node); 
+        sucessor.setPai(pai);
 		
-		if (pai == null){ // se for null então é a raiz
-			setRoot(sucessor); // atualiza sucessor para ser a nova raiz
+		if (pai == null){ 
+			setRoot(sucessor); 
 		}
-		else { // descobre se node era filho esquerdo ou direito, atualiza referência  
+		else {   
 			if (pai.getLeft_child() == node)
 				pai.setLeft_child(sucessor);
 			else if (pai.getRight_child() == node)
@@ -126,10 +108,10 @@ public class RealAVL extends BStree{
 	        setRoot(sucessor);
 	   }
 	   else{
-	    if (pai.getLeft_child() == node)
-	        pai.setLeft_child(sucessor);
-	    else if (pai.getRight_child() == node)
-	            pai.setRight_child(sucessor);
+			if (pai.getLeft_child() == node)
+				pai.setLeft_child(sucessor);
+			else if (pai.getRight_child() == node)
+	        	pai.setRight_child(sucessor);
 	   }
 	
 	   int newBalNode = node.getBf() + 1 - Math.min(sucessor.getBf(), 0);
@@ -142,11 +124,11 @@ public class RealAVL extends BStree{
     public void mostrar(){
         int altura = height(super.root()); 
         int linhas = altura + 1;
-        int colunas = (int) Math.pow(2, linhas) - 1;  //numero total de nós (2^linhas) - 1
+        int colunas = (int) Math.pow(2, linhas) - 1;  
 
         Object[][] matriz = new Object[linhas][colunas];
         
-        montar(matriz, super.root(), 0, (int) colunas /2); //raiz começa no meio da matriz (colunas/2)
+        montar(matriz, super.root(), 0, (int) colunas /2); 
         for (int i = 0; i < linhas; i++){
             for (int j = 0; j < colunas; j++){
                 if (matriz[i][j] == null){
@@ -163,10 +145,7 @@ public class RealAVL extends BStree{
         if (n == null){
             return;
         }
-
-        matriz[linha][coluna] = n.getElement() + "[" + n.getBf() + "]"; //coloca o nó na matriz com o fb
-
-        //serve para mostrar onde cada nó vai ser posicionado na arvore, quanto mais desce mais distante fica
+        matriz[linha][coluna] = n.getElement() + "[" + n.getBf() + "]"; 
         int d = (int) Math.pow(2, matriz.length - linha - 2);
 
         if (n.getLeft_child() != null) {
