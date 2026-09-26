@@ -1,4 +1,4 @@
-package filaLigada;
+package FilaLigada;
 
 public interface IFila {
 	    public abstract void enqueue(Object o);

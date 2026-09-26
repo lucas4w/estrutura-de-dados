@@ -1,4 +1,4 @@
-package filaLigada;
+package FilaLigada;
 
 public class FilaVaziaException extends RuntimeException {
     /**

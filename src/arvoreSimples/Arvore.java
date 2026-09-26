@@ -41,7 +41,7 @@ public class Arvore {
 		if (pai != null || isExternal(v))
 			pai.removeChild(v);
 		else
-			throw new IndexOutOfBoundsException("aa");
+			throw new IndexOutOfBoundsException("");
 		Object o = v.getElement();
 		tamanho--;
 		return o;
@@ -100,7 +100,7 @@ public class Arvore {
 	}
 	
 	public boolean isEmpty() {
-		return false;
+		return tamanho == 0;
 	}
 	
 }

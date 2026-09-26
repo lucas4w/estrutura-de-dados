@@ -1,4 +1,4 @@
-package filaArray;
+package FilaArray;
 
 
 public class FilaVaziaException extends RuntimeException {

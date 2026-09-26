@@ -5,9 +5,9 @@ public class AvlTest {
 	public static void main(String args[]) {	
 		Random r = new Random();
 		
-		AVL avl = new AVL(250);
+		AVL avl = new AVL(50);
 		int[] elements = new int[30];
-		int[] test = {110, 102, 258, 275, 159, 361, 322, 132, 289, 222, 0};
+		int[] test = { 80, 30, 65,100,130,62,20,5,7,3,25,1,2};
         
 		// for (int element : test){
 		// 	avl.insert(element);
@@ -18,9 +18,8 @@ public class AvlTest {
         for (int element : elements){
             avl.insert(element);
         }
-            avl.mostrar();
-		
-        for (int i = 0; i < 5; i++){
+		avl.mostrar();
+        for (int i = 0; i < 8; i++){
             int removed =  elements[r.nextInt(0,8)];
             System.out.println("=========================== REMOVI O " + removed); 
             avl.remocao(removed);

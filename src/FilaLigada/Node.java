@@ -1,4 +1,4 @@
-package filaLigada;
+package FilaLigada;
 
 public class Node {
 	private Object elemento;

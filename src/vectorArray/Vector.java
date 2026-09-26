@@ -11,8 +11,6 @@ public class Vector {
 		tamanho = 0;
 	}
 	
-	
-	//O(n) para deslocar
 	public Object removeAtRank(int r) {
 		Object o = array[r];
 		if (r>=tamanho)
@@ -24,7 +22,6 @@ public class Vector {
 		return o;
 	}
 	
-	//O(n)
 	public void insertAtRank(int r, Object o) {
 		if (tamanho == capacidade) {
 			capacidade *= 2;

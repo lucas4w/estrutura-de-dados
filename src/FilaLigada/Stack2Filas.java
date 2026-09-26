@@ -1,5 +1,5 @@
-package filaLigada;
-// implementação do TAD pilha usando 2 filas 
+package FilaLigada;
+
 public class Stack2Filas {
 	private Fila fila1;
 	private Fila fila2;

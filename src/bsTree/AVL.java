@@ -45,7 +45,8 @@ public class AVL extends BStree{
 				}
 				rotateRight(pai);
 				if (operacao == 1) break;
-
+				node = pai;
+				pai = (node.getPai() != null) ? node.getPai() : null;
 			}
 			else if (pai.getBf() == -2) {
 				if (pai.getRight_child().getBf() == 1) {
@@ -53,6 +54,8 @@ public class AVL extends BStree{
 				}
 				rotateLeft(pai);
 				if (operacao == 1) break;
+				node = pai;
+				pai = (node.getPai() != null) ? node.getPai() : null;
 			}
 
 			if (operacao == 1 && pai.getBf() == 0) break;

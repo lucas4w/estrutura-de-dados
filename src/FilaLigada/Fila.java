@@ -1,4 +1,4 @@
-package filaLigada;
+package FilaLigada;
 
 public class Fila implements IFila{
     private Node inicio;
